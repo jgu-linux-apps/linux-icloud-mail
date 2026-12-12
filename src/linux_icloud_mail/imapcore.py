@@ -11,7 +11,7 @@ from .imapparse import (as_str, fetch_get, parse_bodystructure, parse_fetch, par
                         uid_set, utf7_decode, utf7_encode)
 from .mailparse import row_from_fetch
 
-HEADER_FIELDS = ("FROM TO CC REPLY-TO SUBJECT DATE MESSAGE-ID CONTENT-TYPE")
+HEADER_FIELDS = ("FROM TO CC REPLY-TO SUBJECT DATE MESSAGE-ID CONTENT-TYPE CONTENT-TRANSFER-ENCODING")
 FULL_FETCH_LIMIT = 1_500_000   # messages larger than this are fetched part by part
 
 ROLE_NAMES = {

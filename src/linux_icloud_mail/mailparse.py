@@ -163,6 +163,20 @@ def make_preview(header_bytes, text_bytes):
         return ""
 
 
+_QP_LEFTOVER = re.compile(r"(?:=[0-9A-F]{2}){2}")
+
+
+def repair_qp_preview(s):
+    """Decode a preview cached from a quoted-printable body that was never decoded
+    (older versions did not fetch Content-Transfer-Encoding)."""
+    try:
+        raw = re.sub(r"= ", "", s).encode("latin-1")
+        txt = quopri.decodestring(raw).decode("utf-8")
+    except (UnicodeError, ValueError):
+        return s
+    return _WS_RE.sub(" ", txt).strip()
+
+
 # ------------------------------------------------------------------ rows
 class Row:
     """Lightweight header record used by cache, list and notifications."""
@@ -172,6 +186,8 @@ class Row:
     def __init__(self, **kw):
         for k in self.__slots__:
             setattr(self, k, kw.get(k))
+        if self.preview and _QP_LEFTOVER.search(self.preview):
+            self.preview = repair_qp_preview(self.preview)
 
     @property
     def seen(self):

@@ -54,6 +54,7 @@ very large mailboxes.
 
 ## Changes
 
+- **0.3.4** – message previews in the list and in notifications no longer show `=C5=9B`-style codes for some messages (single-part quoted-printable or base64 mail): the body encoding is now read when fetching headers, and previews already saved with these codes are decoded on load.
 - **0.3.3** – "Share → E-mail" from other apps (e.g. Linux iCloud Photos): files from the mailto: link (`attach=` / `attachment=`, `file://` URI or plain path, several at once) are added to the new message, and only the new-message window opens in front – the main window no longer pops up instead of it.
 - **0.3.2** – new dark-mode app icon in the series style: the app's own symbol on a deep navy tile, the same as the other apps of the series.
 - **0.3.0** – new **Aurora** theme (menu → Theme): pastel glass in light mode, an aurora glow on deep navy in dark mode – it follows the system light/dark setting by itself; violet → cyan gradient on the selected folder and message and on the main buttons, a soft glow when hovering rows, and a more see-through folder sidebar. *System* keeps the standard look. Project link in About and in the package now points to GitHub.
