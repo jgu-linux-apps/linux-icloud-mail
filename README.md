@@ -1,6 +1,6 @@
 # Linux iCloud Mail
 
-**Version 0.3.3 (2026-11-22)**
+**Version 0.3.4 (2026-12-12)**
 
 A fast, native iCloud Mail client for Ubuntu, built with GTK 4 and libadwaita.
 Instead of wrapping the heavy icloud.com web app, it talks to iCloud Mail
