@@ -460,16 +460,32 @@ AURORA = {
     True: dict(fg="#ecebff", quote="#a9a6d6", quote_bar="#4b4580", link="#22d3ee"),
     False: dict(fg="#1f1a3a", quote="#6b6690", quote_bar="#cfc6ff", link="#6d4dff"),
 }
-_WHITE = r"(?:#f[0-9a-f]f[0-9a-f]f[0-9a-f](?:[0-9a-f]{2})?|#fff\b|white|rgba?\(\s*25[0-5]\s*,\s*25[0-5]\s*,\s*25[0-5][^)]*\))"
-_BGATTR_RE = re.compile(r"""\bbgcolor\s*=\s*["']?\s*""" + _WHITE + r"""\s*["']?""", re.I)
-_BGCSS_RE = re.compile(r"(background(?:-color)?\s*:\s*)" + _WHITE, re.I)
+_COLOR = r"(?:#[0-9a-f]{6}(?:[0-9a-f]{2})?\b|#[0-9a-f]{3}\b|white|whitesmoke|rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+[^)]*\))"
+_BGATTR_RE = re.compile(r"""\bbgcolor\s*=\s*(["']?)\s*(""" + _COLOR + r""")\s*\1""", re.I)
+_BGCSS_RE = re.compile(r"(background(?:-color)?\s*:\s*)(" + _COLOR + ")", re.I)
+
+
+def _is_light_neutral(c):
+    """White, off-white and light grey (or a faint tint of them): the page and card
+    backgrounds of most mail templates."""
+    c = c.lower()
+    if c in ("white", "whitesmoke"):
+        return True
+    if c.startswith("#"):
+        h = c[1:]
+        if len(h) == 3:
+            h = "".join(x * 2 for x in h)
+        rgb = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    else:
+        rgb = [int(x) for x in re.findall(r"\d+", c)[:3]]
+    return min(rgb) >= 0xD0 and max(rgb) - min(rgb) <= 0x22
 
 
 def clear_white_backgrounds(h):
-    """Make white page/card backgrounds transparent (dark Aurora: the inverted mail then sits on
+    """Make light page/card backgrounds transparent (dark Aurora: the inverted mail then sits on
     the theme's navy instead of a grey sheet)."""
-    h = _BGATTR_RE.sub("", h)
-    return _BGCSS_RE.sub(r"\1transparent", h)
+    h = _BGATTR_RE.sub(lambda m: "" if _is_light_neutral(m.group(2)) else m.group(0), h)
+    return _BGCSS_RE.sub(lambda m: m.group(1) + "transparent" if _is_light_neutral(m.group(2)) else m.group(0), h)
 
 
 def render(parsed, dark=False, dark_mail=True, allow_remote=False, font="Cantarell, 'Noto Sans', sans-serif",
