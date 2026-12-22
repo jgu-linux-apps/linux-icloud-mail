@@ -1,6 +1,6 @@
 # Linux iCloud Mail
 
-**Version 0.3.4 (2026-12-12)**
+**Version 0.3.5 (2026-12-22)**
 
 A fast, native iCloud Mail client for Ubuntu, built with GTK 4 and libadwaita.
 Instead of wrapping the heavy icloud.com web app, it talks to iCloud Mail
@@ -54,6 +54,7 @@ very large mailboxes.
 
 ## Changes
 
+- **0.3.5** – message previews of HTML-only mail (e.g. Allegro) no longer show leftover HTML like `<!--[if (`: comments, `<head>`/`<style>` blocks and tags cut off by the 3 KB preview limit are removed, and previews already saved this way are cleaned on load.
 - **0.3.4** – message previews in the list and in notifications no longer show `=C5=9B`-style codes for some messages (single-part quoted-printable or base64 mail): the body encoding is now read when fetching headers, and previews already saved with these codes are decoded on load.
 - **0.3.3** – "Share → E-mail" from other apps (e.g. Linux iCloud Photos): files from the mailto: link (`attach=` / `attachment=`, `file://` URI or plain path, several at once) are added to the new message, and only the new-message window opens in front – the main window no longer pops up instead of it.
 - **0.3.2** – new dark-mode app icon in the series style: the app's own symbol on a deep navy tile, the same as the other apps of the series.

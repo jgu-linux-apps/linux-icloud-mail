@@ -76,12 +76,19 @@ def format_addresses(value):
 
 
 # ------------------------------------------------------------------ previews
-_TAG_RE = re.compile(r"<(script|style|head)[^>]*>.*?</\1>|<[^>]+>", re.S | re.I)
+# Previews come from only the first 3 KB of the body, so an HTML part is often cut
+# in the middle of <head>, a <style> block or a conditional comment (<!--[if mso]>).
+# Closed constructs are removed first, then anything left unterminated at the end.
+_COMMENT_RE = re.compile(r"<!--.*?(?:-->|$)", re.S)
+_TAG_RE = re.compile(r"<(script|style|head|title)\b[^>]*>.*?(?:</\1\s*>|$)|<[^>]+>|<[^>]*$",
+                     re.S | re.I)
 _WS_RE = re.compile(r"\s+")
+_HTML_LEFTOVER = re.compile(r"<!--|<!\[|</?[a-zA-Z][^>]*(?:>|$)")
 
 
 def html_to_text(h):
-    t = _TAG_RE.sub(" ", h)
+    t = _COMMENT_RE.sub(" ", h)
+    t = _TAG_RE.sub(" ", t)
     return html.unescape(t)
 
 
@@ -188,6 +195,9 @@ class Row:
             setattr(self, k, kw.get(k))
         if self.preview and _QP_LEFTOVER.search(self.preview):
             self.preview = repair_qp_preview(self.preview)
+        if self.preview and _HTML_LEFTOVER.search(self.preview):
+            # cached by a version that left cut-off HTML in the preview
+            self.preview = _WS_RE.sub(" ", html_to_text(self.preview)).strip()
 
     @property
     def seen(self):
