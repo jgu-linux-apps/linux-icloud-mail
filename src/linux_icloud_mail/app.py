@@ -213,6 +213,10 @@ class App(Adw.Application):
         action.set_state(value)
         self.look.apply(name)
         self.settings["theme"] = name
+        for w in self.get_windows():
+            rd = getattr(w, "reader", None)
+            if rd is not None:
+                rd.rerender()
 
     def apply_theme(self):
         dark = Adw.StyleManager.get_default().get_dark()

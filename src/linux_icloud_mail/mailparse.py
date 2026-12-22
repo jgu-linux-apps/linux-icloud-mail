@@ -454,7 +454,26 @@ html.lim-dark [style*="background-image"] { filter: invert(1) hue-rotate(180deg)
 """
 
 
-def render(parsed, dark=False, dark_mail=True, allow_remote=False, font="Cantarell, 'Noto Sans', sans-serif"):
+# Aurora theme: the reader's WebView is transparent, so a transparent page lets the window's
+# navy/pastel gradient show through behind the message.
+AURORA = {
+    True: dict(fg="#ecebff", quote="#a9a6d6", quote_bar="#4b4580", link="#22d3ee"),
+    False: dict(fg="#1f1a3a", quote="#6b6690", quote_bar="#cfc6ff", link="#6d4dff"),
+}
+_WHITE = r"(?:#f[0-9a-f]f[0-9a-f]f[0-9a-f](?:[0-9a-f]{2})?|#fff\b|white|rgba?\(\s*25[0-5]\s*,\s*25[0-5]\s*,\s*25[0-5][^)]*\))"
+_BGATTR_RE = re.compile(r"""\bbgcolor\s*=\s*["']?\s*""" + _WHITE + r"""\s*["']?""", re.I)
+_BGCSS_RE = re.compile(r"(background(?:-color)?\s*:\s*)" + _WHITE, re.I)
+
+
+def clear_white_backgrounds(h):
+    """Make white page/card backgrounds transparent (dark Aurora: the inverted mail then sits on
+    the theme's navy instead of a grey sheet)."""
+    h = _BGATTR_RE.sub("", h)
+    return _BGCSS_RE.sub(r"\1transparent", h)
+
+
+def render(parsed, dark=False, dark_mail=True, allow_remote=False, font="Cantarell, 'Noto Sans', sans-serif",
+           aurora=False):
     """Return (html_document, has_blocked_remote)."""
     if parsed.html:
         body = sanitize_html(parsed.html)
@@ -486,6 +505,15 @@ def render(parsed, dark=False, dark_mail=True, allow_remote=False, font="Cantare
             css = BASE_CSS % dict(scheme="light", font=font, body="background:#fff; color:#1b1b1b;",
                                   quote="#6a6a6a", quote_bar="#c8c8c8", link="#0a63e6")
         html_cls = ""
+    if aurora and (not is_html or (dark and dark_mail)):
+        if is_html:
+            body = clear_white_backgrounds(body)
+            css += "html.lim-dark, body { background: transparent !important; }"
+        else:
+            a = AURORA[bool(dark)]
+            css = BASE_CSS % dict(scheme="dark" if dark else "light", font=font,
+                                  body="background: transparent; color:%s;" % a["fg"],
+                                  quote=a["quote"], quote_bar=a["quote_bar"], link=a["link"])
     doc = ('<!DOCTYPE html><html class="%s"><head><meta charset="utf-8">'
            '<meta http-equiv="Content-Security-Policy" content="%s">'
            '<style>%s</style></head><body>%s</body></html>') % (html_cls, csp, css, body)

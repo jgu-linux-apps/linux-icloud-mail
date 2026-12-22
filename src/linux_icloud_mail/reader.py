@@ -417,7 +417,8 @@ class Reader(Gtk.Box):
         dark = Adw.StyleManager.get_default().get_dark()
         allow = st["remote_images"] or self.allow_remote_once
         doc, blocked = render(self.parsed, dark=dark, dark_mail=st["dark_mail"] and not self.original_colors,
-                              allow_remote=allow, font=system_font())
+                              allow_remote=allow, font=system_font(),
+                              aurora=st.get("theme", "system") == "aurora")
         self.banner.set_revealed(blocked)
         self.web.load_html(doc, None)
 
