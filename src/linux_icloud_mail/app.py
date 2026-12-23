@@ -51,7 +51,10 @@ class App(Adw.Application):
         from .aurora import AuroraTheme
         self.look = AuroraTheme(extra={
             False: ".sidebar-pane { background-color: alpha(#ffffff, 0.22); }",
-            True: ".sidebar-pane { background-color: alpha(#ffffff, 0.008); }"})
+            True: ".sidebar-pane { background-color: alpha(#ffffff, 0.008); }"
+                  # secondary text: brighter than the defaults, which fade on navy
+                  ".msg-preview { opacity: 0.82; } .msg-date { opacity: 0.85; }"
+                  ".reader-header .dim-label, .list-header .dim-label { opacity: 0.8; }"})
         self.look.apply(self.settings.get("theme", "system"))
         theme_act = Gio.SimpleAction.new_stateful("theme", GLib.VariantType.new("s"),
                                                   GLib.Variant("s", self.look.name))
@@ -75,10 +78,10 @@ class App(Adw.Application):
         add("notif-read", lambda v: self.notif_action("read", *v.unpack()), "(su)")
         add("notif-archive", lambda v: self.notif_action("archive", *v.unpack()), "(su)")
         add("notif-trash", lambda v: self.notif_action("trash", *v.unpack()), "(su)")
-        for action, accels in (("app.quit", ["<Control>q"]), ("win.compose", ["<Control>n"]),
+        for action, accels in (("win.compose", ["<Control>n"]),
                                ("win.reply", ["<Control>r"]), ("win.reply-all", ["<Control><Shift>r"]),
                                ("win.forward", ["<Control><Shift>f"]), ("win.refresh", ["F5"]),
-                               ("win.search", ["<Control>f"]), ("win.toggle-read", ["<Control><Shift>u"]),
+                               ("win.search", ["<Control>f"]), ("win.toggle-read", ["<Control>q", "<Control><Shift>u"]),
                                ("win.toggle-flag", ["<Control><Shift>l"]), ("win.archive", ["<Control><Shift>a"]),
                                ("win.junk", ["<Control><Shift>j"]), ("win.print", ["<Control>p"]),
                                ("win.zoom-in", ["<Control>plus", "<Control>equal", "<Control>KP_Add"]),

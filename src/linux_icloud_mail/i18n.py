@@ -103,6 +103,7 @@ PL = {
     "Unflag": "Usuń flagę",
     "Mark as Read": "Oznacz jako przeczytane",
     "Mark as Unread": "Oznacz jako nieprzeczytane",
+    "Mark as Read / Unread": "Oznacz jako przeczytane / nieprzeczytane",
     "Mark All as Read": "Oznacz wszystkie jako przeczytane",
     "Print…": "Drukuj…",
     "View Source": "Pokaż źródło",

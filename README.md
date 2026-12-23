@@ -1,6 +1,6 @@
 # Linux iCloud Mail
 
-**Version 1.0.0 (2026-12-22)**
+**Version 1.0.1 (2026-12-23)**
 
 A fast, native iCloud Mail client for Ubuntu, built with GTK 4 and libadwaita.
 Instead of wrapping the heavy icloud.com web app, it talks to iCloud Mail
@@ -47,13 +47,14 @@ very large mailboxes.
 - Safe message rendering: scripts never run, links open in your browser
 - Print, save as .eml, view source, zoom
 - Can be the default mail app (mailto: links open the composer, including attachments sent by "Share → E-mail" in other apps)
-- Keyboard shortcuts (Ctrl+N, Ctrl+R, Ctrl+Shift+R, Ctrl+Shift+F, Delete, F5, Ctrl+F, …)
+- Keyboard shortcuts (Ctrl+Q marks as read / unread, Ctrl+N, Ctrl+R, Ctrl+Shift+R, Ctrl+Shift+F, Delete, F5, Ctrl+F, …)
 - Optional autostart, hidden in the tray
 - Password stored in the GNOME keyring (libsecret)
 - English and Polish UI (Polish when the system language is Polish)
 
 ## Changes
 
+- **1.0.1** – dark Aurora is easier to read: messages are shown on a solid deep navy page with brighter text and links (on some computers HTML mail was covered by a grey veil), and previews, dates and secondary header text are brighter. **Ctrl+Q** now marks the message as read / unread instead of quitting the app (Ctrl+Shift+U still works too); quit from the menu or the tray icon.
 - **1.0.0** – first stable release: it collects the fixes from 0.3.5–0.3.7 (clean previews of HTML-only mail, message content that follows the Aurora theme in light and dark mode).
 - **0.3.7** – dark Aurora: light grey page backgrounds of HTML mail (e.g. the outer area of Allegro messages) are now made transparent too, not only white ones, so the whole message sits on the theme's navy.
 - **0.3.6** – with the Aurora theme the message content follows the theme: plain-text mail uses the theme's text, link and quote colours on the window's gradient, and in dark mode the white page and card backgrounds of HTML mail become transparent, so darkened messages sit on the navy aurora instead of a grey sheet. Switching the theme redraws the open message.

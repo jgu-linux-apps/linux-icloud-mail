@@ -131,7 +131,7 @@ class Reader(Gtk.Box):
         bar.append(self.move_btn)
         bar.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, margin_start=6, margin_end=6))
         self.flag_btn = self._btn("lim-flag-outline-symbolic", _("Flag"), "win.toggle-flag")
-        self.read_btn = self._btn("mail-unread-symbolic", _("Mark as Unread"), "win.toggle-read")
+        self.read_btn = self._btn("mail-unread-symbolic", _("Mark as Unread") + " (Ctrl+Q)", "win.toggle-read")
         bar.append(self.flag_btn)
         bar.append(self.read_btn)
         bar.append(Gtk.Box(hexpand=True))
@@ -410,7 +410,7 @@ class Reader(Gtk.Box):
         else:
             self.flag_btn.remove_css_class("flag-icon")
         self.read_btn.set_icon_name("mail-unread-symbolic" if r.seen else "mail-read-symbolic")
-        self.read_btn.set_tooltip_text(_("Mark as Unread") if r.seen else _("Mark as Read"))
+        self.read_btn.set_tooltip_text((_("Mark as Unread") if r.seen else _("Mark as Read")) + " (Ctrl+Q)")
 
     def _render(self):
         st = self.win.settings

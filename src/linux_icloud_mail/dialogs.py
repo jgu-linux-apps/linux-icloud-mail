@@ -197,9 +197,9 @@ SHORTCUTS = [
     ("Ctrl+N", "New Message"), ("Ctrl+R", "Reply"), ("Ctrl+Shift+R", "Reply All"), ("Ctrl+Shift+F", "Forward"),
     ("Delete", "Move to Trash"), ("Shift+Delete", "Delete Permanently"), ("Ctrl+Shift+A", "Move to Archive"),
     ("Ctrl+Shift+J", "Move to Junk"),
-    ("Ctrl+Shift+U", "Mark as Unread"), ("Ctrl+Shift+L", "Flag"), ("Ctrl+F", "Find"), ("F5", "Check Mail"),
+    ("Ctrl+Q / Ctrl+Shift+U", "Mark as Read / Unread"), ("Ctrl+Shift+L", "Flag"), ("Ctrl+F", "Find"), ("F5", "Check Mail"),
     ("Ctrl+P", "Print…"), ("Ctrl++ / Ctrl+−", "Zoom In"), ("Ctrl+Enter", "Send"), ("Ctrl+S", "Save Draft"),
-    ("F9", "Mailboxes"), ("Ctrl+W", "Close"), ("Ctrl+Q", "Quit"),
+    ("F9", "Mailboxes"), ("Ctrl+W", "Close"),
 ]
 
 

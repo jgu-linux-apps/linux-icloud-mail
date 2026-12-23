@@ -1,7 +1,7 @@
 """Linux iCloud Mail - a fast native iCloud Mail client for Ubuntu."""
 
-VERSION = "1.0.0"
-BUILD_DATE = "2026-11-12"
+VERSION = "1.0.1"
+BUILD_DATE = "2026-12-23"
 APP_ID = "io.github.jaro.LinuxIcloudMail"
 APP_NAME = "Linux iCloud Mail"
 BIN_NAME = "linux-icloud-mail"
